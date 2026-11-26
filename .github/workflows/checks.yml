@@ -35,5 +35,7 @@ jobs:
           JWT_SECRET: ci-only-secret-ci-only-secret-ci-only-secret
           MONGO_ROOT_USERNAME: ci
           MONGO_ROOT_PASSWORD: ci-only-password
+          SMTP_USER: ci@example.com
+          SMTP_PASSWORD: ci-only-placeholder
       - run: docker build -t nexchat-backend:ci ./backend
       - run: docker build -t nexchat-frontend:ci ./frontend
