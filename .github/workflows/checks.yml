@@ -1,0 +1,39 @@
+name: build-checks
+on:
+  push:
+  pull_request:
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+        working-directory: backend
+      - run: node --check src/server.js
+        working-directory: backend
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compose file
+        run: docker compose config --quiet
+        env:
+          JWT_SECRET: ci-only-secret-ci-only-secret-ci-only-secret
+          MONGO_ROOT_USERNAME: ci
+          MONGO_ROOT_PASSWORD: ci-only-password
+      - run: docker build -t nexchat-backend:ci ./backend
+      - run: docker build -t nexchat-frontend:ci ./frontend
